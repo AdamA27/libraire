@@ -1,0 +1,12 @@
+{% extends 'layout.twig' %}
+{% block content %}
+<h1>Nouvel auteur</h1>
+<form method="post" action="{{ base }}/authors">
+  <label>Nom</label>
+  <input name="name" required>
+  <label>Bio</label>
+  <textarea name="bio"></textarea>
+  <button class="btn">Enregistrer</button>
+</form>
+<a href="{{ base }}/authors">Retour</a>
+{% endblock %}

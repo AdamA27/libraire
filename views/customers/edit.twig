@@ -1,0 +1,14 @@
+{% extends 'layout.twig' %}
+{% block content %}
+<h1>Modifier client</h1>
+{% if customer %}
+<form method="post" action="{{ base }}/customers/{{ customer.id }}/update">
+  <label>Nom complet</label>
+  <input name="fullname" value="{{ customer.fullname }}" required>
+  <label>Email</label>
+  <input name="email" type="email" value="{{ customer.email }}" required>
+  <button class="btn">Sauvegarder</button>
+</form>
+<a href="{{ base }}/customers">Annuler</a>
+{% else %}<p>Client introuvable.</p>{% endif %}
+{% endblock %}

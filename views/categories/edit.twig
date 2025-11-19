@@ -1,0 +1,12 @@
+{% extends 'layout.twig' %}
+{% block content %}
+<h1>Modifier catégorie</h1>
+{% if category %}
+<form method="post" action="{{ base }}/categories/{{ category.id }}/update">
+  <label>Label</label>
+  <input name="label" value="{{ category.label }}" required>
+  <button class="btn">Sauvegarder</button>
+</form>
+<a href="{{ base }}/categories">Annuler</a>
+{% else %}<p>Catégorie introuvable.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'layout.twig' %}
+{% block content %}
+<h1>Nouvelle catégorie</h1>
+<form method="post" action="{{ base }}/categories">
+  <label>Label</label>
+  <input name="label" required>
+  <button class="btn">Enregistrer</button>
+</form>
+<a href="{{ base }}/categories">Retour</a>
+{% endblock %}

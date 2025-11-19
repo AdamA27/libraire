@@ -1,0 +1,12 @@
+{% extends 'layout.twig' %}
+{% block content %}
+<h1>Nouveau client</h1>
+<form method="post" action="{{ base }}/customers">
+  <label>Nom complet</label>
+  <input name="fullname" required>
+  <label>Email</label>
+  <input name="email" type="email" required>
+  <button class="btn">Enregistrer</button>
+</form>
+<a href="{{ base }}/customers">Retour</a>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'layout.twig' %}
+{% block content %}
+<h1>Commandes</h1>
+<a class="btn" href="{{ base }}/orders/create">+ Nouvelle</a>
+<table>
+<tr><th>ID</th><th>Date</th><th>Client</th><th>Total</th><th></th></tr>
+{% for o in orders %}
+<tr><td>{{ o.id }}</td><td>{{ o.order_date }}</td><td>{{ o.fullname }}</td><td>{{ o.total }}</td><td><a class="btn" href="{{ base }}/orders/{{ o.id }}">Voir</a></td></tr>
+{% else %}<tr><td colspan="5">Aucune commande</td></tr>{% endfor %}
+</table>
+{% endblock %}

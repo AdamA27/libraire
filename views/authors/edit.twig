@@ -1,0 +1,14 @@
+{% extends 'layout.twig' %}
+{% block content %}
+<h1>Modifier auteur</h1>
+{% if author %}
+<form method="post" action="{{ base }}/authors/{{ author.id }}/update">
+  <label>Nom</label>
+  <input name="name" value="{{ author.name }}" required>
+  <label>Bio</label>
+  <textarea name="bio">{{ author.bio }}</textarea>
+  <button class="btn">Sauvegarder</button>
+</form>
+<a href="{{ base }}/authors">Annuler</a>
+{% else %}<p>Auteur introuvable.</p>{% endif %}
+{% endblock %}

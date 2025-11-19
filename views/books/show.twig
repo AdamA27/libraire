@@ -1,0 +1,16 @@
+{% extends 'layout.twig' %}
+{% block content %}
+<h1>Détails du livre</h1>
+{% if book %}
+<table>
+<tr><th>ID</th><td>{{ book.id }}</td></tr>
+<tr><th>Titre</th><td>{{ book.title }}</td></tr>
+<tr><th>Auteur ID</th><td>{{ book.author_id }}</td></tr>
+<tr><th>Prix</th><td>{{ book.price }}</td></tr>
+<tr><th>Stock</th><td>{{ book.stock }}</td></tr>
+<tr><th>ISBN</th><td>{{ book.isbn }}</td></tr>
+</table>
+<a class="btn" href="{{ base }}/books/{{ book.id }}/edit">Modifier</a> · <a class="btn" href="{{ base }}/books">Retour</a>
+<form method="post" action="{{ base }}/books/{{ book.id }}/delete" onsubmit="return confirm('Supprimer ?')"><button class="btn">Supprimer</button></form>
+{% else %}<p>Livre introuvable.</p>{% endif %}
+{% endblock %}

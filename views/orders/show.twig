@@ -1,0 +1,14 @@
+{% extends 'layout.twig' %}
+{% block content %}
+<h1>Commande #{{ order.id }}</h1>
+{% if order %}
+<p><b>Client :</b> {{ order.fullname }} | <b>Date :</b> {{ order.order_date }} | <b>Total :</b> {{ order.total }}</p>
+<table>
+<tr><th>Livre</th><th>Qté</th><th>PU</th><th>Sous-total</th></tr>
+{% for it in items %}
+<tr><td>{{ it.title }}</td><td>{{ it.quantity }}</td><td>{{ it.unit_price }}</td><td>{{ it.quantity * it.unit_price }}</td></tr>
+{% else %}<tr><td colspan="4">Aucun article</td></tr>{% endfor %}
+</table>
+<a class="btn" href="{{ base }}/orders">Retour</a>
+{% else %}<p>Commande introuvable.</p>{% endif %}
+{% endblock %}

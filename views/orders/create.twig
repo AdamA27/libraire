@@ -1,0 +1,22 @@
+{% extends 'layout.twig' %}
+{% block content %}
+<h1>Nouvelle commande</h1>
+<form method="post" action="{{ base }}/orders">
+  <label>ID Client</label>
+  <input type="number" name="customer_id" required>
+  <label>Date</label>
+  <input type="date" name="order_date" value="{{ 'now'|date('Y-m-d') }}">
+  <h3>Articles</h3>
+  <div>
+    <label>Livre ID</label>
+    <input type="number" name="items[0][book_id]">
+    <label>Quantité</label>
+    <input type="number" name="items[0][quantity]" value="1">
+    <label>Prix unitaire</label>
+    <input type="number" step="0.01" name="items[0][unit_price]" value="0">
+  </div>
+  {% if errors %}<div class="notice">{% for f, errs in errors %}{% for e in errs %}<div>{{ f }}: {{ e }}</div>{% endfor %}{% endfor %}</div>{% endif %}
+  <button class="btn">Enregistrer</button>
+</form>
+<a href="{{ base }}/orders">Retour</a>
+{% endblock %}

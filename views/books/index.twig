@@ -1,0 +1,24 @@
+{% extends 'layout.twig' %}
+{% block content %}
+<h1>Livres</h1>
+<a class="btn" href="{{ base }}/books/create">+ Nouveau</a>
+<table>
+<tr><th>ID</th><th>Titre</th><th>Auteur ID</th><th>Prix</th><th>Stock</th><th>ISBN</th><th></th></tr>
+{% for b in books %}
+<tr>
+ <td>{{ b.id }}</td>
+ <td><a href="{{ base }}/books/{{ b.id }}">{{ b.title }}</a></td>
+ <td>{{ b.author_id }}</td>
+ <td>{{ b.price }}</td>
+ <td>{{ b.stock }}</td>
+ <td>{{ b.isbn }}</td>
+ <td>
+  <a class="btn" href="{{ base }}/books/{{ b.id }}/edit">Modifier</a>
+  <form method="post" action="{{ base }}/books/{{ b.id }}/delete" style="display:inline" onsubmit="return confirm('Supprimer ?')">
+    <button class="btn" type="submit">Supprimer</button>
+  </form>
+ </td>
+</tr>
+{% else %}<tr><td colspan="7">Aucun livre</td></tr>{% endfor %}
+</table>
+{% endblock %}
